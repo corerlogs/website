@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>背压 on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/%E8%83%8C%E5%8E%8B/</link><description>Recent content in 背压 on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 15 Dec 2026 21:41:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/%E8%83%8C%E5%8E%8B/index.xml" rel="self" type="application/rss+xml"/><item><title>AI 时代，数据库该长成什么样：把模型调用做成算子的一种设计</title><link>https://icorer.com/icorer_blog/posts/ai/ai-native-data-engine-operators/</link><pubDate>Tue, 15 Dec 2026 21:41:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/ai-native-data-engine-operators/</guid><description>一句话主张　AI 时代的数据引擎，只有把模型调用做成算子、把多模态对象做成列、把背压挂到算子而不是队列上，才算真正换了执行模型；其余的（更快的客户端、更贴的调度、更甜的 API）都是在旧管道上打补丁。
+这篇给的是设计判据 + 能照着写代码的细节 + 业界对照。九个判据、每条的落地标志与常见错误做法，加上算子契约、调用时序、背压协议、容错语义的具体算法，再用公开论文和头部开源项目校准一遍，最后是失败模式清单和落地顺序。
+一、为什么现有的栈一定会漏# 今天处理 AI 数据的默认姿势，是把四样东西拼起来：数据仓库或湖 + Python 预处理脚本 + 对象存储 + 模型服务。这个组合能跑，但有三个结构性漏洞，且都不是「调参能救」的那种。
+漏洞一：数据在系统之间搬运。 预处理把原始数据落成中间文件，推理服务读文件，推理结果回写成表，再 join 回主表。每一次搬运都是一次全量拷贝、一次格式转换、一次延迟。
+漏洞二：推理是旁路，不是数据流的一环。 脚本逐行调 API，结果回表再 join。批大小、并发度、重试策略、内存上限在四个系统里各配各的，谁也不对谁负责。写脚本的人成了唯一的调度器。
+漏洞三：多模态对象被迫先变成字符串。 图片存成对象存储的 key，SQL 里只剩一个 URL 字符串。于是「按图片尺寸过滤」「按拍摄时间聚合」「对图像做相似度 join」这些事，SQL 做不了，只能再写一个脚本。
+有一个可以拿来检验的提问方式：如果模型调用是查询里的一步，SQL 能不能直接对推理结果做 filter、join、aggregate？ 不能，就说明推理还在管线外面——你只是把脚本换了个语言写。
+轻点放大 图 1　四层结构：查询计划层、算子层、资源与调度层、存储层。每层只对自己的契约负责，下面的判据基本都落在这张图上。
+下面先把这套架构拆到细节，再回头给判据和业界对照。
+二、算子契约：把「模型调用」定义成接口# 2.1 为什么是接口，而不是一段代码# 「算子」不是修辞，它有明确含义：输入是一列或一个数据块，输出是一列或一个数据块，过程中接受背压、可以被取消、可以被拆分重放。
+做成算子换来三样东西：
+结果仍然是列。 推理完的结果直接进下游，可以继续过滤、join、聚合、排序，不需要回表再 join 一次。这是「AI 管线」和「AI 脚本」的分水岭。 执行语义统一。 推理和扫描走同一套向量化执行、同一套资源声明、同一套背压机制。不需要为了推理单独发明一套并发模型。 可序列化。 计划能整个发到远端执行单元，推理算子和扫描算子一样被切分、分派、回收。 一个容易走偏的实现细节。 SQL 函数是表达形式，不是执行位置。正确做法是：函数在绑定期被识别、被改写成一个真正的物理算子，真正的请求由算子发出。判别方法很简单——执行体里不允许有 HTTP 调用。如果你的 ai_infer 函数体在发请求，那它就是「绑定期偷偷发 HTTP」，不是算子。
+轻点放大 图 2　从表达式到列：绑定改写 → 计划调度 → 执行取回 → 回填续算。背压的三处都在算子上，而不是挂在队列长度上。</description></item></channel></rss>

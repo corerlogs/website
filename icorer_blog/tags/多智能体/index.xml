@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>多智能体 on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/</link><description>Recent content in 多智能体 on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 16 Dec 2026 00:02:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/index.xml" rel="self" type="application/rss+xml"/><item><title>你的 agent 坏在空间、时间，还是路线？</title><link>https://icorer.com/icorer_blog/posts/ai/harness-loop-graph/</link><pubDate>Wed, 16 Dec 2026 00:02:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/harness-loop-graph/</guid><description>一句话主张　agent 的失败是分层的：空间（它能看见什么、碰得到什么、记得什么）、时间（它怎么反复试到有证据为止）、路线（下一步是谁、凭什么）。先定位，再动手——在明明没坏的那一层上改一周，是 2026 年最贵的浪费。
+这篇不是&amp;quot;七步打造完美 agent&amp;quot;的爽文，是一套排障顺序，加一份维护规则：壳会腐化，模型一换就得复核。
+一、先说那个场景# agent 回复：&amp;ldquo;已修复，测试全部通过。&amp;rdquo;
+测试确实是绿的。一小时后用户回来说，还是坏的。
+你去看那次运行记录，挑不出毛病：它跑的正是你给的测试，在正是你给的仓库里，按正是你给的&amp;quot;完成&amp;quot;定义。
+于是你改 prompt。还是错。换模型。同样的方式错，只是更快。最后你把&amp;quot;IMPORTANT&amp;quot;加粗大写，然后祈祷。
+这是 2026 年最普遍的 debug 姿势，几乎从不奏效。因为失败的常常不是模型，是模型外面那一圈。
+Karpathy 在 2025 年末把&amp;quot;外面那一圈&amp;quot;列过一串——agents、subagents、prompts、contexts、memory、modes、permissions、tools、plugins、skills、hooks、MCP。这不是一个东西，是三层混合物被塞进了一句话。
+这三年，三层各自有了名字：
+Harness（空间）：agent 工作的场地。把模型从架构图里删掉，留在纸上的全是它——prompt、工具、文件、记忆、权限、沙箱、日志。 Loop（时间）：它怎么反复试，直到有证据为止。 Graph（路线）：下一步是谁，凭什么。 三层是嵌套的：模型跑在 loop 里，loop 是 graph 的一个节点，graph 跑在 harness 里。各自回答一个问题：做得了吗（空间）／证明了吗（时间）／接下来呢（路线）。
+收到一个失败的 run，按这个顺序问。第一个&amp;quot;否&amp;quot;，就是这一轮该修的地方。
+轻点放大 图 1　空间 / 时间 / 路线：三层嵌套，各自回答一个不同的问题
+二、空间：harness 是六件事，不是一堆工具# 一个干净的判别法：把模型从架构图里删掉，剩下的就是 harness。 同一个模型放聊天框里，它给你建议；放进一个有 repo、终端、测试、项目记忆和权限的环境里，它能修 bug。权重没变，变的是空间。
+把 harness 拆开，是六件事，每一件都有&amp;quot;愿望版&amp;quot;和&amp;quot;墙版&amp;quot;的区别：
+1. 契约。 动手之前，把请求变成一个有终点线的东西：目标、输入、输出、约束、done_when。其中 done_when 是最要命的一栏——没有它，agent 会悄悄去做一个更容易的版本，然后告诉你完成了。比如：
+goal #3107 Google 注册用户收不到重置邮件 inputs issue、repo、mail 日志 output 可评审的 pull request constraints 不改 schema，只碰 auth/ 和 mail/ done_when 新测试在当前代码上能复现这个 bug 同一个测试在修复后通过 全量测试通过 2.</description></item><item><title>Super-agent：把「会话」从用户手里拿走</title><link>https://icorer.com/icorer_blog/posts/ai/super-agent-design/</link><pubDate>Mon, 02 Nov 2026 06:30:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/super-agent-design/</guid><description>一句话：这篇长文里最值钱的不是那五个模块——模块会随部署形态变；最值钱的是一句判断：会话应该是系统的实现细节，不是用户的认知负担。下面把它拆开，再用它自己开源的 dsh-superagent-prototype 对一遍账。
+原文 2026 年 10 月 31 日发布，开头就写明：这是架构思路探讨，不是产品功能说明。同日团队把原型放上 GitHub，MIT 协议，README 里同样写着「研究代码，不等于内部版本」。所以有两种读法：先当论文读，再当 PRD 读——两种读法给出的结论不一样，差别本身才是有用的部分。
+一、问题：多任务的上限，是人的注意力# 作者的观察很克制，也很扎人：
+单任务的上限取决于模型能力，多任务的上限取决于人的注意力。据我们观察，一个人通常只能同时跟进 3 到 5 个活跃 Session。
+这句话没有附测量方法，但跑过三个 agent 并行的人大多会点头。原因不在人懒，而在现有 agent 把两件事焊死在了同一个对象上：
+Session 同时承担 后果 模型上下文的容器 为了「连续」不敢换会话，为了「干净」又必须换 用户的项目管理单位 于是「关掉会话」等于「丢掉项目」 于是有了三条结构性限制：单会话同步阻塞、多任务上下文互相污染、设备一休眠就停。加 CLI、加 MCP、加连接器都改不了这三条——会话被当成了系统的边界。
+二、它提了什么：五个模块# 原文主张四个特征——连续、高效、主动、持久——并且认为没有任何一个 ReAct Loop 能同时给出来。于是它们各自落到不同模块上：
+特征 靠什么 掉了会怎样 连续 双层架构，所有信道汇到 Router 你得自己记住哪个会话里有哪句话 高效 上下文隔离的并发 Worker 一次只能推进一件事 主动 Trigger + 两级过滤 + 投机执行 永远等指令，等于一个更贵的命令行 持久 存算分离 + 端侧 daemon + Watchdog 电脑一合盖，活就停了 轻点放大 这套设计没有提出新理论，作者自己也这么说。它做的是把计算机系统里一串经典手法——两级调度、快慢路径、把上下文窗口当 cache、投机执行、存算分离、外部看门狗——搬到 agent 系统上。所以读的时候该问的是每个类比在哪里成立、在哪里失效。</description></item></channel></rss>
