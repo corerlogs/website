@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AWS on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/aws/</link><description>Recent content in AWS on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 26 Dec 2026 12:40:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/aws/index.xml" rel="self" type="application/rss+xml"/><item><title>「治理在每条 SQL 之前」：亚马逊用进程内 DuckDB 和 AgentCore 做的受治理 data agent</title><link>https://icorer.com/icorer_blog/posts/ai/aws-agentcore-duckdb-data-agent/</link><pubDate>Sat, 26 Dec 2026 12:40:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/aws-agentcore-duckdb-data-agent/</guid><description>2026 年 11 月 5 日，亚马逊云科技中国区博客刊出一篇架构长文《在 Amazon Bedrock AgentCore 上构建受治理的进程内 DuckDB Data Agent》，作者江鑫，AWS 解决方案架构师。文章附了一个开源参考实现 aws-samples/sample-data-agent-on-duckdb。我查了一下这个仓库：2026 年 9 月 2 日建的，目前 5 颗星。参考实现部署在 us-west-2，模型调用用 Amazon Bedrock 上的大语言模型。
+摘要里把主张写成一句：
+DuckDB 嵌入 agent 进程，就地读取 Amazon S3 Tables；治理在每条 SQL 进入引擎之前编译进语句，数据湖与非湖数据源在同一个会话工作集里合流。
+下面按原文的论证顺序做复原：先说它为什么这么选，再一层层看 6+1 层，原话照引，数字照原文标。最后另起一节写我自己的旁注。
+轻点放大 一、data agent 从演示到生产，先要解决三类问题# 原文明说这两年的变化：业务方要的不再是「把一句自然语言翻成一条 SQL」的工具，而是一个能围绕业务问题自主探索数据、多轮推理、并给出可追溯答案的 data agent；对话式分析正在成为数据平台的新交互层。
+平台层面也在动。原文写：2026 年 8 月，AWS 宣布与 DuckLabs 携手，DuckDB 核心团队加入 AWS，DuckDB 项目继续保持由 DuckDB 基金会治理的开源模式。
+作者列的「端到端完整架构」清单是：会话与身份隔离、稳定的指标口径、上下文工程、行列级治理、统一的计算面、湖上的存储，以及让准确率不随时间衰减的评测运营。缺任何一环，方案都停在演示。
+这套参考实现和常见形态的区别，原文列了三条：
+引擎嵌入进程：分析引擎 DuckDB 直接嵌入运行在 Amazon Bedrock AgentCore 上的 agent 进程，贴着「短 SQL 试错对话」的真实负载； 数据留在湖上：经 Iceberg REST endpoint 就地读取 Amazon S3 Tables，不为 agent 另搬一份数据； 治理在引擎之前：行列级权限与成本闸门在每条 SQL 进入引擎之前编译进语句本身。 第三条后面紧跟着一句话，算是整篇文眼的前奏：</description></item></channel></rss>

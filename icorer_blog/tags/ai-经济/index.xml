@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI 经济 on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/ai-%E7%BB%8F%E6%B5%8E/</link><description>Recent content in AI 经济 on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 26 Dec 2026 12:20:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/ai-%E7%BB%8F%E6%B5%8E/index.xml" rel="self" type="application/rss+xml"/><item><title>「网络安全是新的算力」：Jaya Gupta 论 AI 的下一个瓶颈是「允许它动手」</title><link>https://icorer.com/icorer_blog/posts/ai/cyber-is-new-compute/</link><pubDate>Sat, 26 Dec 2026 12:20:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/cyber-is-new-compute/</guid><description>2026 年 12 月 23 日 21:30 UTC，Foundation Capital 的 Jaya Gupta（@JayaGup10）在 X 上发了一篇文章《Cyber Is the New Compute》，副标题是「为什么允许行动的权限是 AI 的下一个瓶颈」。他之前写过后文会提到的 context graph 方向那篇论文，在 McKinsey、Georgia Tech 待过。发帖 12 小时后我看了一眼数据：55.7 万次查看，1,899 赞，3,790 收藏，308 转发，225 条回复，282 条引用。
+开头就抛了两笔交易：Stripe 收购了 OpenRouter（报道价 75 亿美元），Palo Alto Networks 同意收购 Applied Compute（45 亿美元）。一家支付巨头买了模型路由，一家网络安全巨头买了训练与推理公司。
+那些共识剧本——AI 让漏洞利用变便宜、攒了三十年的安全债到期、Agent 把攻击面放大、CISO 得靠防御群和运行时护栏顶上——都对，但都把一场技术大迁移写成了 CISO 预算里的军备竞赛，困在「安全只保护软件」的世界里。
+他的主线一句话：
+智能的增长已经跑在我们愿意让它动手的速度前面了。过去四年，算力决定智能的供给；接下来，网络安全决定我们能把其中多少真正部署出去。智能变得充裕之后，瓶颈从生产智能挪到了强制执行「执行本身的完整性」。Cyber is the new compute.
+轻点放大 瓶颈从「产出智能」挪到「给每个有后果的动作验证、授权、承保」；下半部分是开头那两笔交易
+一、为什么是「像算力一样」# 算力定义过 AI 的第一幕，理由三条：它是放大产出的稀缺输入；每个模型、每个应用都要从它身上过；价值流向瓶颈，于是硬件长成万亿美元级的品类。
+他说网络安全在第二幕扮演同样的角色。不论哪个模型赢，每一个有后果的机器动作都要经过一层：验证、授权、承保。而且智能每往上跳一级，瓶颈就往上再造一级——你先把「会写代码的 Agent」管住了，下一代它就去部署；把部署管住了，再下一代它就去跑整门生意。
+轻点放大 原文列的三个机制，下面逐个展开
+1. 改变自主性的 scaling law# 如果每多一个 Agent 就要按比例多一个人类盯着，智能按指数涨，有用的产出只能按线性涨。人盯动作是 1:1 的；程序化的策略能把「一份人类判断」摊到几百万次机器执行上。网络安全就是打破这根管子的东西。</description></item></channel></rss>

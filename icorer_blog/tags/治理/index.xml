@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>治理 on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/%E6%B2%BB%E7%90%86/</link><description>Recent content in 治理 on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 16 Dec 2026 08:10:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/%E6%B2%BB%E7%90%86/index.xml" rel="self" type="application/rss+xml"/><item><title>为什么大部分 agent 试点死在生产前：一份前 30 天的排期</title><link>https://icorer.com/icorer_blog/posts/ai/pilot-to-production-30-days/</link><pubDate>Wed, 16 Dec 2026 08:10:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/pilot-to-production-30-days/</guid><description>一句话主张　试点死掉的地点不是模型，是流程：从 demo 到生产的时间，大部分花在 agent 周围的活上——取权限、专家的时间、签字。Nicolò Tognoni（Forward Deployed Engineer，Wonderful AI）把这条路拆成了可执行的 30 天。
+我复述它，然后补三件它没说的：人没有被消除，只是被移到了前面；20–50 条评测任务不足以支撑&amp;quot;上线&amp;quot;这个决定；而&amp;quot;信任增长就降级人工复核&amp;quot;这句话，必须先有度量才成立。
+轻点放大 图 1　两个口径不同的数，和「长杆不在代码上」
+一、两个数字，和一句让人不太舒服的话# 先看两组数（均为原文引用，未独立核实）：
+Deloitte《State of AI in the Enterprise》：只有 25% 的受访者把 40% 或更多的 AI 试点推进到了生产。 S&amp;amp;P Global：放弃大部分 AI 项目（未到生产）的公司比例，从 17% 涨到 42%。 （这两个数的口径不同：前者是&amp;quot;多少试点进了生产&amp;quot;，后者是&amp;quot;多少公司放弃了&amp;quot;，不是同一条序列，别并排当同一件事看。但方向一致：试点到生产这一段，正在变得更难过，而不是更容易。）
+而那份部署 playbook 的开场观察更直接：
+&amp;ldquo;今天，企业团队可以在几天里做出一个能跑的工作 agent 原型。把这个原型送进生产要久得多，而且大部分时间花在 agent 周围的活上，而不是 agent 本身。&amp;rdquo;
+playbook 里还有一句我读了两遍：
+&amp;ldquo;以我们的经验，构建本身很少是那个长杆（long pole）。&amp;rdquo;
+长杆是项目管理里指&amp;quot;最慢的那根木头&amp;quot;。这句话的意思是：你以为的瓶颈（agent 能不能干成）不是瓶颈，真正的长杆是三件跟技术无关的事。
+二、上线前你需要的三样东西# pilot-to-production 指南把原因说得很准：
+&amp;ldquo;试点常常成功，是因为它们没有被生产级部署那些严格的标准绑住。&amp;rdquo;
+具体是三条：跑在整理过的数据上、只有一小撮专家在用、将来真正负责这个系统的人当时不在房间里。于是同样那些问题总是迟到才出现——数据访问的缺口、验收标准的漂移、以及上线前一周才来的第一次安全评审。
+所以上线前你需要三样东西，一样都不属于技术：
+访问权：agent 要读的系统、要写的系统。 专家的时间：能判断输出对不对的人。 签字：承担风险的人。 原文的建议非常具体，我很喜欢：第一天就把这三件事写下来，写真名。
+&amp;ldquo;写下来、写真名&amp;quot;这个动作本身就有用——它把一件模糊的&amp;quot;要推动一下&amp;quot;变成一个可以追的具体承诺，也顺便暴露了&amp;quot;到底有没有这样一个人&amp;rdquo;。
+三、第一步决策：这事该不该做成 agent# 这是最容易被跳过、也最省钱的一步。</description></item></channel></rss>
