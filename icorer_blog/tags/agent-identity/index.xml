@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Agent Identity on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/agent-identity/</link><description>Recent content in Agent Identity on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 04 Dec 2026 15:59:35 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/agent-identity/index.xml" rel="self" type="application/rss+xml"/><item><title>软件便宜之后：瓶颈落在证明上</title><link>https://icorer.com/icorer_blog/posts/ai/software-abundance-verification/</link><pubDate>Fri, 04 Dec 2026 15:59:35 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/software-abundance-verification/</guid><description>一份 28 页的材料，脚本几分钟跑完，我核对字形和位置用了两个晚上。软件变便宜之后，贵的是证明。
+一、几分钟跑完，两个晚上才敢用# 上个月把一份 28 页的英文材料做成中文版，走的是原位替换那条路。脚本拆出 646 段，回填 735 段，嵌字体、压体积、检查可搜索性，全部跑完不到十分钟。
+之后的事没人替我干。逐页看 28 张渲染图，确认每一列没有错位；把字号从 52pt 到 7pt 的每一档都核一遍；跑到 300 dpi 看笔画有没有糊成别的字；最后拿原图和成品在文字框之外逐像素比对，最大差异 0.03%，落在字形抗锯齿的边缘。
+第一批交付我发出去之前拦下来了，原因很具体。拆分脚本把同一行里的几个独立标签当成了一句话，页脚三个链接被拼成了一行；另一处把两个 58pt 的大数字和一行 10pt 的正文并成了一段，回填时字号被压到最小仍然溢出。这两处都是判断问题，不是代码问题。
+同一批活里还有一份 32 页的报告，21 张图，12,697 个字。画图花了一天，看图花了两天。图全部是我自己画的，仍然要两天，因为要确认的是有没有说错，好看排在后面。
+生产变便宜了，证明没有。
+二、一张成本表有五列，只有一列在降价# 多数关于 AI 成本的讨论盯着推理单价。完整的表至少有五列。
+成本项 走向 原因 推理 降 硬件迭代与供应商竞争 验证 升 人的时间不可压缩，读十倍代码要十倍时间 身份 升 机器要自己的凭证体系，不能借人的账号 退出 升 平时不产生收益，只有出事时才结账 能耗 升 算力扩张最终撞上电力与散热 轻点放大 第一列在降，后四列在升。把它们加起来，单位智能的成本往下走，单位可信智能的成本往上走。这个结论不新，容易被忽略的是它落在谁头上。
+五项成本不在同一个部门结账。推理在云账单，验证在研发排期，身份在安全预算，退出在采购合同，能耗在机房。每一项单独看都合理，五项凑在一起就没人负责。我见过最典型的样子是 AI 预算年年涨，治理能力原地不动。
+一个不需要新系统的做法是给每个项目加一栏，把验证、身份、退出各估一个量级。估算不需要准，作用是把隐性成本摆到桌面上，让「做不做」变成一次权衡。
+三、治理对象换了# 传统 IT 治理问的是谁被授权访问什么。这个问题在人类员工身上成立，因为身份稳定，行为可追溯。
+智能体把这个前提拆了。同一个智能体一天里可能扮演几个角色，它的身份由模型权重、系统提示词、可用工具、运行时状态共同决定，而且随时在变。拿人类账号体系去管它，会出现三件事。审计分不清人和机器；权限只能一刀切；一次凭证轮换打断业务。
+治理对象于是换了，从谁登录换成机器在做什么。这件事可以拆成四个环节。
+轻点放大 语义上下文决定判断依据是否成立。验证回路决定交付能否持续。机器身份决定事后能否追责。漏洞收敛决定一次失误的代价。</description></item></channel></rss>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>虚拟化 on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/%E8%99%9A%E6%8B%9F%E5%8C%96/</link><description>Recent content in 虚拟化 on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 30 Dec 2026 07:10:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/%E8%99%9A%E6%8B%9F%E5%8C%96/index.xml" rel="self" type="application/rss+xml"/><item><title>从虚拟化到 Agent Sandbox：隔离边界画在哪一层，代价是什么</title><link>https://icorer.com/icorer_blog/posts/ai/from-virtualization-to-agent-sandbox/</link><pubDate>Wed, 30 Dec 2026 07:10:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/from-virtualization-to-agent-sandbox/</guid><description>2026 年 12 月 29 日，Nomad（@nomad223001，主页 nomad003.github.io）在 X 发了一篇 X Article《从虚拟化到 Agent Sandbox》，配了六张图。抓到时 8,119 浏览、120 赞、151 收藏。他的站上也有同一篇。
+开头一段就把全篇的轴定了：
+从最早的物理机进程，到虚拟机、容器、gVisor/MicroVM，再到现在的 Agent Sandbox，中间其实一直在处理同一件事：隔离边界画在哪一层，以及守住这道边界要付多少启动和内存代价。
+轻点放大 原文封面：五站，一条主线
+原文按五节走，每节一张图。下面照它的顺序复原。
+先看全景，五站并排，底下是一张边界和代价的对照表：
+轻点放大 原文图 0：从进程到 Agent Sandbox，信任边界画在哪，启动耗时什么量级，各差在哪
+1. OS 进程：只隔开了地址空间# 一台物理机跑多个程序，最基础的隔离靠操作系统。CPU 分用户态（Ring 3）和内核态（Ring 0），MMU 给每个进程一套独立虚拟地址空间。进程不能直接碰硬件，只能发 syscall 请内核代劳。
+这套机制隔开的只有内存地址空间。进程之间仍然共享同一套文件系统视图、PID 树、网络栈和宿主机内核。权限配松一点，一个进程就能读到别的服务的文件，或者把整台机器的 CPU 和内存吃满。
+轻点放大 原文图 1：地址空间各管各，内核和文件系统共用一个
+2. 传统 VM：硬件级隔离，但重# 共享内核挡不住，最直接的办法是给每份业务一套独立虚拟硬件和独立内核。
+物理硬件和 Guest OS 之间加 Hypervisor（KVM 配 QEMU），用 CPU 的硬件虚拟化指令（VT-x / AMD-V）和两级页表（EPT / NPT），每台 VM 跑自己的 Guest Kernel。敏感指令和设备访问触发 VM Exit，由 Hypervisor 截获模拟。</description></item></channel></rss>

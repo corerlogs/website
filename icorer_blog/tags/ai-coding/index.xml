@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI Coding on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/ai-coding/</link><description>Recent content in AI Coding on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 27 Dec 2026 17:50:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/ai-coding/index.xml" rel="self" type="application/rss+xml"/><item><title>「怎么把更大的活交给 Claude Code」：Addy Osmani 的 12 条做法</title><link>https://icorer.com/icorer_blog/posts/ai/how-to-hand-claude-code-bigger-work/</link><pubDate>Sun, 27 Dec 2026 17:50:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/how-to-hand-claude-code-bigger-work/</guid><description>2026 年 12 月 26 日 15:18（北京），Addy Osmani（@addyosmani，57.8 万关注，X 简介写着「Claude Code @anthropicai」）在 X 上发了一篇长文《How to hand Claude Code bigger work》。我抓到的时候，帖子有 54.5 万次查看。
+他开头先认了前账：之前写过两篇，一篇讲他怎么用 Claude Code（验证、Projects、云端优先），一篇讲 agentic testing。这篇是接着往前推一步。原文的说法：
+你应该瞄准的是让 Claude 自己验证自己的活。给它启动应用、跑测试、验证自己断言的能力，你就把它从一个只会修下一个 bug 的工具，变成一个更能解决问题的人。
+接着是 12 条。第 1 条讲怎么让它自证，剩下 11 条讲怎么把更大的任务交出去、同时又还握着缰绳。原文注明写给桌面端和云端优先，终端有差别的地方单独说；每条都附一段能直接复制的提示词。作者建议今天至少试一条，他自己最推荐第 1 条。
+轻点放大 按原文 12 条的归类：三条讲让它自己验收，三条讲怎么把活给大，两条讲把经验写进仓库，四条讲云端执行、收尾和审阅
+下面按原文顺序逐条复原。
+一、先教它怎么启动、怎么测你的 app# 原文第一句：「测试全过，不代表你的应用真能起来。」所以要给它一个验证启动的方法，但前提是它得先知道你的应用怎么启动。项目复杂一点，可能要来回几次：需要 token、需要起一个数据库、启动命令不标准。而且新会话来了，它可能还得重新摸索一遍。做法是：给它一次性的学习会话，让它把学到的东西写成一个 skill。
+原文给了一个很小的 demo：一个 demo 服务器，大约半分钟，Claude 写出一个很小的 skill，里面写了启动命令、token 和一条基础测试。迭代过程中它还自己发现，向服务器要一个不存在的端口，整个服务器会挂。作者补了一句：从来没人想到要去问它这个。
+提交到仓库之前，自己把 Claude 写的 skill 读一遍。你和团队要用它，你的 Claude（包括云端的）也要跑它。
+启动方式有了，就用 /verify 确认改动不只是测试里过，在跑着的 app 里也过。桌面端里 Claude 还能在 Browser 面板中把 app 打开点一遍，你就在旁边看着它点。</description></item></channel></rss>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>测试 on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/%E6%B5%8B%E8%AF%95/</link><description>Recent content in 测试 on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 01 Jan 2027 18:40:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/%E6%B5%8B%E8%AF%95/index.xml" rel="self" type="application/rss+xml"/><item><title>修好编码智能体的验证回路：Ben Holmes 的三件事（更瘦、更快、更硬）</title><link>https://icorer.com/icorer_blog/posts/ai/bholmes-fix-agent-verification-loop/</link><pubDate>Fri, 01 Jan 2027 18:40:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/bholmes-fix-agent-verification-loop/</guid><description>2026 年 12 月 29 日，Warp 的 Ben Holmes（@BHolmesDev）发了一篇 X Article《It&amp;rsquo;s time to fix your agent&amp;rsquo;s verification loop》。抓到时 51.6 万浏览、2,349 赞、7,151 收藏。130 段、8 张图。
+开头：「验证是代码评审瓶颈的最大贡献者。这是我们团队几个月前得出的结论。我们把写代码自动化得很成功，但到评审另一头的产出时，我们就是没法相信用 agent 给的那点信息去按 merge。」
+「主要原因是：我们不信任测试套件。测试覆盖的地方对吗？agent 把东西给你看之前，自己试过吗？除了 unit、integration、E2E，还有没有更好的办法测 agent 的产出？」
+文章给三件事：Lean（瘦）、Fast（快）、Robust（硬）。
+轻点放大 原文图 1｜TL;DR 那张清单：瘦、快、硬。
+一、Lean：把测试套件裁到必需# 「agent 爱写测试。更准确地说，它们爱抄你代码库里已有的测试模式。」
+「在最好的情况下，agent 会照着最佳实践写、给每个 PR 都做好测试。最坏的情况下，你会得到一堆又吵又慢的单元测试和不准的 mock 环境……我们的营销站（非开发者用 agent 发变更）一次审计查出来几百个几乎没价值的测试文件，而且它们给每一轮对话多加了 2–3 分钟的检查。结果是设计师们不再用 agent 试新主意了——迭代回路太慢。」
+他们修的三类毛病：
+紧紧耦合实现的测试：伸进函数内部而不是测外部行为。营销站上这些测试大多断言「页面渲染了 React 组件承诺的那个 HTML/CSS」（snapshot 拼上 CSS 正则和 HTML 渲染器）——非常脆，内容一改就要重写。「我们决定全部删掉。」 不照生产行为做的 mock：「没有指引、也没装对的库时，模型会……很 Creative。」例如营销团队要测「getting started」邮件注册的 E2E 流程，项目还没装 Playwright，agent 就用手里有的库自己编了一套集成测试——用全局 stub 冒充 ChiliPiper 这类第三方库，搞出一场 mock 大杂烩。「用 Playwright 重写之后，断言更准也更短。」 测了没答应要测的东西：比如品牌 playground 那种内部工具，不需要生产页面那样的测试严格度。 结果：营销站的测试套件从 340 个减到 122 个，CI 时间从 102 秒降到 17.</description></item></channel></rss>

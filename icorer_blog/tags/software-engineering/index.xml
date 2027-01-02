@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Software Engineering on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/software-engineering/</link><description>Recent content in Software Engineering on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 29 Dec 2026 14:50:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/software-engineering/index.xml" rel="self" type="application/rss+xml"/><item><title>「PR 已死，产出工程师上场」：Matt McDonagh 论 2027 年的软件工程</title><link>https://icorer.com/icorer_blog/posts/ai/software-engineering-in-2027/</link><pubDate>Tue, 29 Dec 2026 14:50:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/software-engineering-in-2027/</guid><description>2026 年 12 月 26 日 21:46（北京），Matt McDonagh（@McDonaghMatthew，1.25 万关注，X 简介「Agentic engineer, intelligent systems geek &amp;amp; seed investor」）在 X 上发了一篇长文《Software Engineering in 2027》。我抓到的时候，帖子 42.4 万浏览、558 赞、2,482 收藏。正文约 1 万字符，八个编号小节。
+标题就是论断。开场两段把底牌摊出来：
+我们所谓的「软件工程」，大半是一个「代码稀缺、人的注意力便宜」的世界留下的疤。那个世界刚刚翻了个面：写代码正奔向零边际成本，而人的注意力成了地球上最紧的瓶颈。
+可几乎每个工程组织还在按 2017 年的装配线运转，然后纳闷为什么速度像在湿水泥里蹚。
+要么，他们「蜂群式」地烧 token，把瓶颈从写代码挪到了验证。
+软件的未来不是人用自动补全敲得更快。是自主的、在云端执行的工厂——人拥有意图、护栏和经济账。然后把其它的让开。
+轻点放大 原文开场两段的重绘：一边是代码稀缺、注意力便宜的旧世界，一边是人对意图、护栏、经济账负责的新工厂
+轻点放大 八节各一句：从「PR 已死」到「推理预算取代人头」
+下面按原文的八节逐节复原。
+1. PR 已死 ☠️# 原文：pull request 只有在「一个牛工程师一天写几百行、同行有功夫细读」时才有意义。一旦 agent 把代码量放大 10 倍或 100 倍，逐行人工评审就塌成 LGTM 表演。原文的吐槽很具体：
+没人在周四下午 4:45 真的逐行审一份 2,400 行的 diff。如果他们是像我一样的人（呃，我是说，别人）——他们就找一处命名 nitpick 证明自己还活着，点 Approve，然后去干自己真关心的事。
+跑得最快的团队不是在做得更好的代码评审：他们在把人工评审从默认门岗上拿掉，直接合并到 main——feature flag 默认开、自动金丝雀发布、渐进式流量切换、指标触发的回滚，去兜住那帮疲惫的白眼本来也兜不住的炸。</description></item></channel></rss>

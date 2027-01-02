@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLM Evaluation on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/llm-evaluation/</link><description>Recent content in LLM Evaluation on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Mon, 28 Dec 2026 06:50:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/llm-evaluation/index.xml" rel="self" type="application/rss+xml"/><item><title>「程序是跑的时候写出来的」：Cobus Greyling 论从 Agent Trace 到 Agent Trajectory</title><link>https://icorer.com/icorer_blog/posts/ai/from-agent-traces-to-agent-trajectories/</link><pubDate>Mon, 28 Dec 2026 06:50:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/from-agent-traces-to-agent-trajectories/</guid><description>2026 年 12 月 26 日 18:22（北京），Cobus Greyling（@CobusGreylingZA，3,175 关注，X 简介写着「at the intersection of language &amp;amp; AI | AI Evangelist」）在 X 上发了一篇长文《From Agent Traces to Agent Trajectories》。我抓到的时候，它 11,190 次查看、127 赞、204 收藏。配的推文只有一句定义：
+Agent trace 是一次运行的原始、逐步的执行遥测。trajectory 是决策、动作与结果的有序路径，它说明 agent 实际上是怎么行动的。
+正文很短，4 千多字。作者把它搭在一个判断上：AI agent 没有预先写好的程序。没有一份提前铺好每一步的源码；给定目标、工具、约束，它边走边决定下一步。原文的说法：
+在真正的意义上，程序是 agent 跑的时候写出来的。可以这么说，这条执行路径就是 agent 的形状。
+如果程序只在运行时存在，那么实际发生过的记录，就是我们最接近源码的东西。长期以来我们把那份记录叫做 trace。现在，agent trajectories 这个词被提出来了。
+轻点放大 原文第一张图的重绘：传统软件跑一条预先定义的程序；agent 拿到目标、工具和约束，边走边决定下一步
+一、trace 是什么# 原文：agent trace 是一次运行的原始、逐步的执行遥测，通常组织成一棵 span 树。每个 span 记录一个工作单元：一次 LLM 调用、一次工具调用、一次检索、或一次 subagent 调用，并指向它的父 span。
+一条 trace 通常抓这些：
+span 的名字与父子关系 prompt、消息与模型名 token 数与成本 延迟与时间戳 工具的输入与输出 状态码、错误与异常 trace 非常适合调试：哪次工具调用超时了、哪次模型调用返回了坏 JSON，trace 会告诉你发生在哪、用了多久、进出是什么。作者的转折句是：「麻烦始于你想评判 agent 的行为。」</description></item></channel></rss>

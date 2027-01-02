@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Agent Sandbox on 旁注旁观</title><link>https://icorer.com/icorer_blog/tags/agent-sandbox/</link><description>Recent content in Agent Sandbox on 旁注旁观</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 27 Dec 2026 16:00:00 +0800</lastBuildDate><atom:link href="https://icorer.com/icorer_blog/tags/agent-sandbox/index.xml" rel="self" type="application/rss+xml"/><item><title>「FS 应该是 State 的一部分」：Max Xu 论下一代存算分离的 Agent Sandbox Infra</title><link>https://icorer.com/icorer_blog/posts/ai/agent-sandbox-storage-compute-separation/</link><pubDate>Sun, 27 Dec 2026 16:00:00 +0800</pubDate><guid>https://icorer.com/icorer_blog/posts/ai/agent-sandbox-storage-compute-separation/</guid><description>2026 年 12 月 26 日 18:08（北京），Max Xu（@maxxu33）在 X 上发了一篇长文《我视野里的下一代存算分离 Agent Sandbox Infra》。他的 X 简介写着「Building Agent Infra at @ManusAI」，早先做过 EEG-BCI 方向的研究。配的推文只有一句：「最近越来越觉得，File System 应该是 Agent State 的一部分」。文章开头他也交了底：「我曾经做过一段时间的 Agent 应用开发，现在在做 Agent Sandbox。这篇文章算是把最近产生的思考整理出来。」
+他的核心主张，原文第一段：
+对 Agent 来说，File System（FS）应该是 State 的一部分，Agent 应该不需要启动 Sandbox 就能直接读写它的 State；而 Operating System（OS）是开放的 General Compute，理想状态下可以像 Serverless 一样按 tool call 按需附着、用完就还。
+轻点放大 左：文件系统是虚拟机的附属品，读一个文件也要唤醒整机；右：FS 作为常驻 State 直连读写，OS 只在执行程序时按需附着
+下面按文章的论点顺序复原。最后一节是我的旁注。
+一、为什么要拆：idle resource# 他说想把这两层拆开，背后还是云服务那个永恒的追求：把弹性做细，尽量减少 idle resource。过去一年，给每个任务或会话单独配一个容器或一台虚拟机，早期最省心；规模上来以后，空转就藏不住了。
+原文给了三组数字和事例：
+Modal 在 2026 年 11 月披露过一组数据：一个典型的 Agent Sandbox 在其生命周期内，有超过一半的时间 CPU 使用率低于峰值的 6%。</description></item></channel></rss>
